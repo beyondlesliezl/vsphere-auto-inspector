@@ -1,0 +1,41 @@
+# ---- Secrets & Credentials (NEVER commit) ----
+.env
+.env.*
+!.env.example
+collectors/.sessions/
+*.cookies
+*.state.json
+
+# ---- Real Customer Configs & Reports (NEVER commit) ----
+clients/*.xlsx
+!clients/示例客户_巡检配置.xlsx
+word/
+*.doc
+*.docx
+!examples/demo_report_template.docx
+
+# ---- Runtime Outputs & Screenshots ----
+output/
+巡检截图/
+shots/
+*.pdf
+*_填图核对清单.txt
+
+# ---- Python & Virtual Environments ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---- IDE & OS Artifacts ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx

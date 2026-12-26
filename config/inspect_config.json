@@ -1,0 +1,388 @@
+{
+  "_说明": "vCenter 主机巡检截图配置树（默认日常巡检：仅开启原有8张核心图）。",
+  "全局设置": {
+    "默认自动滚动分段": true,
+    "单页最大滚动屏数": 8,
+    "详情遍历最大行数": 30
+  },
+  "摘要": {
+    "enabled": true,
+    "expand_all": true,
+    "scroll": true
+  },
+  "监控": {
+    "_auto_discover_extra": false,
+    "问题与警报": {
+      "所有问题": false,
+      "已触发的警报": false
+    },
+    "性能": {
+      "概览": {
+        "enabled": false,
+        "period": "最近一个月",
+        "scroll": true
+      },
+      "高级_CPU_最近一个月": true,
+      "高级_内存_最近一个月": true,
+      "高级_网络_最近一个月": true,
+      "高级_数据存储_实时": true
+    },
+    "任务和事件": {
+      "任务": {
+        "enabled": false,
+        "scroll": false
+      },
+      "事件": {
+        "enabled": false,
+        "scroll": false
+      }
+    },
+    "硬件运行状况": true
+  },
+  "配置": {
+    "_auto_discover_extra": false,
+    "存储": {
+      "存储适配器": {
+        "enabled": false,
+        "drill_down": true,
+        "detail_tabs": [
+          "属性",
+          "设备",
+          "路径",
+          "目标",
+          "网络端口绑定",
+          "高级选项"
+        ]
+      },
+      "存储设备": {
+        "enabled": false,
+        "drill_down": true,
+        "detail_tabs": [
+          "属性",
+          "路径",
+          "分区详情"
+        ]
+      },
+      "主机缓存配置": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "协议端点": {
+        "enabled": false,
+        "drill_down": true
+      },
+      "I/O 筛选器": {
+        "enabled": false,
+        "drill_down": false
+      }
+    },
+    "网络": {
+      "虚拟交换机": {
+        "enabled": false,
+        "expand_all": true,
+        "drill_down": true,
+        "scroll": true
+      },
+      "VMkernel 适配器": {
+        "enabled": false,
+        "drill_down": true,
+        "detail_tabs": [
+          "全部",
+          "属性",
+          "IP 设置",
+          "策略",
+          "服务",
+          "TCP/IP 堆栈"
+        ]
+      },
+      "物理适配器": {
+        "enabled": false,
+        "drill_down": true,
+        "detail_tabs": [
+          "属性",
+          "CDP",
+          "LLDP"
+        ]
+      },
+      "TCP/IP 配置": {
+        "enabled": false,
+        "drill_down": true
+      }
+    },
+    "虚拟机": {
+      "虚拟机启动/关机": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "代理虚拟机设置": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "默认虚拟机兼容性": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "交换文件位置": {
+        "enabled": false,
+        "drill_down": false
+      }
+    },
+    "系统": {
+      "许可": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "主机配置文件": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "时间配置": true,
+      "身份验证服务": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "证书": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "电源管理": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "高级系统设置": {
+        "enabled": false,
+        "drill_down": false,
+        "scroll": true,
+        "max_scrolls": 3
+      },
+      "系统资源预留": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "防火墙": {
+        "enabled": false,
+        "drill_down": false,
+        "scroll": true
+      },
+      "服务": {
+        "enabled": false,
+        "drill_down": false,
+        "scroll": true
+      },
+      "安全配置文件": {
+        "enabled": false,
+        "drill_down": false,
+        "scroll": true
+      },
+      "系统交换": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "软件包": {
+        "enabled": false,
+        "drill_down": false,
+        "scroll": true,
+        "max_scrolls": 3
+      }
+    },
+    "硬件": {
+      "处理器": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "内存": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "PCI 设备": {
+        "enabled": false,
+        "drill_down": false
+      },
+      "电源管理": {
+        "enabled": false,
+        "drill_down": false
+      }
+    },
+    "更多": {
+      "警报定义": {
+        "enabled": false,
+        "drill_down": false,
+        "expand_rows": true,
+        "paginate": true,
+        "scroll": true,
+        "max_scrolls": 12
+      }
+    }
+  },
+  "权限": {
+    "enabled": false,
+    "scroll": true
+  },
+  "虚拟机": {
+    "enabled": true,
+    "scroll": true
+  },
+  "数据存储": {
+    "enabled": false,
+    "scroll": true
+  },
+  "网络": {
+    "enabled": false,
+    "scroll": true
+  },
+  "更新": {
+    "enabled": false,
+    "scroll": true
+  },
+  "群集": {
+    "_说明": "群集（Cluster）级别的截图配置；设为 true 后保存在 <群集名>/_群集/ 下。",
+    "摘要": {
+      "enabled": false,
+      "expand_all": true,
+      "scroll": true
+    },
+    "监控": {
+      "_auto_discover_extra": false,
+      "问题与警报": {
+        "所有问题": false,
+        "已触发的警报": false
+      },
+      "性能": {
+        "概览": {
+          "enabled": false,
+          "period": "最近一个月",
+          "scroll": true
+        },
+        "高级_CPU_最近一个月": false,
+        "高级_内存_最近一个月": false
+      },
+      "任务和事件": {
+        "任务": {
+          "enabled": false,
+          "scroll": false
+        },
+        "事件": {
+          "enabled": false,
+          "scroll": false
+        }
+      },
+      "vSphere HA": {
+        "摘要": false,
+        "检测信号": false,
+        "配置问题": false,
+        "处于 APD 或 PDL 状况的数据存储": false
+      },
+      "资源分配": {
+        "CPU": false,
+        "内存": false,
+        "存储": false
+      },
+      "利用率": false,
+      "存储概览": false,
+      "安全": false,
+      "云原生存储": {
+        "容器卷": false
+      }
+    },
+    "配置": {
+      "_auto_discover_extra": false,
+      "服务": {
+        "vSphere DRS": {
+          "enabled": false,
+          "scroll": true
+        },
+        "vSphere 可用性": {
+          "enabled": false,
+          "scroll": true
+        }
+      },
+      "配置": {
+        "快速入门": {
+          "enabled": false,
+          "scroll": true
+        },
+        "常规": {
+          "enabled": false,
+          "scroll": true
+        },
+        "许可": {
+          "enabled": false,
+          "scroll": true
+        },
+        "VMware EVC": {
+          "enabled": false,
+          "scroll": true
+        },
+        "虚拟机/主机组": {
+          "enabled": false,
+          "drill_down": true,
+          "scroll": true
+        },
+        "虚拟机/主机规则": {
+          "enabled": false,
+          "drill_down": true,
+          "scroll": true
+        },
+        "虚拟机替代项": {
+          "enabled": false,
+          "scroll": true
+        },
+        "主机选项": {
+          "enabled": false,
+          "scroll": true
+        },
+        "主机配置文件": {
+          "enabled": false,
+          "scroll": true
+        },
+        "I/O 筛选器": {
+          "enabled": false,
+          "scroll": true
+        }
+      },
+      "更多": {
+        "警报定义": {
+          "enabled": false,
+          "expand_rows": true,
+          "paginate": true,
+          "scroll": true,
+          "max_scrolls": 12
+        },
+        "已调度任务": {
+          "enabled": false,
+          "scroll": true
+        }
+      },
+      "vSAN": {
+        "服务": {
+          "enabled": false,
+          "scroll": true
+        }
+      }
+    },
+    "权限": {
+      "enabled": false,
+      "scroll": true
+    },
+    "主机": {
+      "enabled": false,
+      "scroll": true
+    },
+    "虚拟机": {
+      "enabled": false,
+      "scroll": true
+    },
+    "数据存储": {
+      "enabled": false,
+      "scroll": true
+    },
+    "网络": {
+      "enabled": false,
+      "scroll": true
+    },
+    "更新": {
+      "enabled": false,
+      "scroll": true
+    }
+  }
+}

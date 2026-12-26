@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ customer_name }} - 基础设施巡检报告（{{ report_date }}）</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm 12mm;
+    @bottom-center {
+      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-size: 9px;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans CJK SC", "WenQuanYi Micro Hei", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #1e293b;
+    font-size: 11px;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .header-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-banner h1 { margin: 0 0 6px 0; font-size: 20px; letter-spacing: 0.5px; }
+  .header-meta { font-size: 11px; opacity: 0.9; }
+  .status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .pill-PASS { background: #dcfce7; color: #166534; }
+  .pill-WARN { background: #fef3c7; color: #92400e; }
+  .pill-FAIL { background: #fee2e2; color: #991b1b; }
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 10px;
+  }
+  .badge-PASS { background: #dcfce7; color: #166534; }
+  .badge-WARN { background: #fef3c7; color: #92400e; }
+  .badge-FAIL { background: #fee2e2; color: #991b1b; }
+  .badge-高 { background: #fee2e2; color: #991b1b; }
+  .badge-中 { background: #fef3c7; color: #92400e; }
+  .badge-低 { background: #e0f2fe; color: #075985; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .kpi-val { font-size: 18px; font-weight: 700; color: #0f172a; }
+  .kpi-val.danger { color: #dc2626; }
+  .kpi-val.warn { color: #d97706; }
+  .kpi-lbl { font-size: 10px; color: #64748b; margin-top: 2px; }
+
+  h2 {
+    font-size: 14px;
+    color: #0f172a;
+    border-left: 4px solid #2563eb;
+    padding-left: 8px;
+    margin: 18px 0 8px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12px;
+    color: #1e3a8a;
+    margin: 12px 0 6px 0;
+    page-break-after: avoid;
+  }
+  .summary-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+  th, td {
+    border: 1px solid #e2e8f0;
+    padding: 5px 6px;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #fcfcfd; }
+
+  .bar-wrap {
+    width: 72px;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; background: #2563eb; }
+  .bar-fill.warn { background: #f59e0b; }
+  .bar-fill.fail { background: #dc2626; }
+
+  .rec-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+  .rec-title { font-weight: 600; margin-bottom: 3px; }
+
+  .page-break { page-break-before: always; break-before: page; }
+  .host-section {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .shot-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 4px;
+    background: #fff;
+    break-inside: avoid;
+  }
+  .shot-cap {
+    font-size: 9px;
+    color: #475569;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .shot-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+  }
+
+  /* 预留：交换机 CLI 黑底白字终端渲染块 */
+  .terminal-box {
+    background: #111827;
+    color: #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .terminal-hdr {
+    background: #1f2937;
+    color: #9ca3af;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    border-bottom: 1px solid #374151;
+  }
+  .terminal-body {
+    margin: 0;
+    padding: 8px 10px;
+    font-family: "JetBrains Mono", "Consolas", "DejaVu Sans Mono", monospace;
+    font-size: 8.5px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .footer-note {
+    margin-top: 16px;
+    font-size: 9px;
+    color: #64748b;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <div>
+    <h1>{{ customer_name }} · VMware 虚拟化巡检报告</h1>
+    <div class="header-meta">
+      vCenter：{{ findings.vcenter.address }}（{{ findings.vcenter.full_name or findings.vcenter.version }}）
+      &nbsp;|&nbsp; 巡检日期：{{ report_date }}
+      &nbsp;|&nbsp; 性能窗口：近 {{ findings.perf_window_days }} 天
+    </div>
+  </div>
+  <div>
+    <span class="status-pill pill-{{ findings.overall_status }}">
+      总体评级：{% if findings.overall_status == 'PASS' %}健康{% elif findings.overall_status == 'WARN' %}关注{% else %}异常{% endif %}
+    </span>
+  </div>
+</div>
+
+{% set sc = findings.summary_counts %}
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-val">{{ sc.clusters }}</div><div class="kpi-lbl">群集数</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ sc.hosts_connected }}/{{ sc.hosts }}</div><div class="kpi-lbl">在线主机</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ sc.datastores }}</div><div class="kpi-lbl">数据存储</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ sc.vms_powered_on }}/{{ sc.vms_total }}</div><div class="kpi-lbl">开机/总虚拟机</div></div>
+  <div class="kpi-card"><div class="kpi-val {% if sc.fail_count > 0 %}danger{% endif %}">{{ sc.fail_count }}</div><div class="kpi-lbl">严重异常 (FAIL)</div></div>
+  <div class="kpi-card"><div class="kpi-val {% if sc.warn_count > 0 %}warn{% endif %}">{{ sc.warn_count }}</div><div class="kpi-lbl">关注隐患 (WARN)</div></div>
+</div>
+
+<h2>一、巡检执行摘要与优先建议</h2>
+<div class="summary-box">{{ analysis.executive_summary }}</div>
+
+{% for rec in analysis.top_recommendations %}
+<div class="rec-item">
+  <div class="rec-title"><span class="badge badge-{{ rec.priority }}">{{ rec.priority }}优先级</span> {{ rec.title }}</div>
+  <div>{{ rec.detail }}</div>
+</div>
+{% endfor %}
+
+{% if findings.issues %}
+<h2>二、检出风险与异常明细（共 {{ findings.issues|length }} 项）</h2>
+<table>
+  <thead>
+    <tr><th style="width:52px">级别</th><th style="width:52px">类别</th><th style="width:120px">对象</th><th style="width:110px">检查项</th><th>异常详情</th><th>建议措施</th></tr>
+  </thead>
+  <tbody>
+    {% for iss in findings.issues %}
+    <tr>
+      <td><span class="badge badge-{{ iss.severity }}">{{ iss.severity }}</span></td>
+      <td>{{ iss.category }}</td>
+      <td>{{ iss.target }}</td>
+      <td>{{ iss.item }}</td>
+      <td>{{ iss.detail }}</td>
+      <td>{{ iss.suggestion }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>三、群集与 ESXi 主机运行总览</h2>
+{% if findings.clusters %}
+<h3>3.1 群集状态</h3>
+<table>
+  <thead>
+    <tr><th>群集名称</th><th>状态</th><th>有效主机</th><th>总内存(GB)</th><th>vSphere HA</th><th>vSphere DRS</th><th>EVC 模式</th><th>警报</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    {% for cl in findings.clusters %}
+    <tr>
+      <td>{{ cl.name }}</td>
+      <td><span class="badge badge-{{ cl.status }}">{{ cl.status }}</span></td>
+      <td>{{ cl.num_effective_hosts }}/{{ cl.num_hosts }}</td>
+      <td>{{ cl.total_mem_gb }}</td>
+      <td>{{ '已开启' if cl.ha_enabled else '关闭' }}</td>
+      <td>{{ '已开启' if cl.drs_enabled else '关闭' }}</td>
+      <td>{{ cl.evc_mode }}</td>
+      <td>{{ cl.alarm_count }}</td>
+      <td>{{ cl.notes|join('；') }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h3>3.2 ESXi 主机健康与近 {{ findings.perf_window_days }} 天性能</h3>
+<table>
+  <thead>
+    <tr><th>群集</th><th>主机名</th><th>状态</th><th>版本</th><th>运行(天)</th><th>VM(开/关/异)</th><th>CPU均值/峰值</th><th>内存均值/峰值</th><th>NTP</th><th>巡检结论</th></tr>
+  </thead>
+  <tbody>
+    {% for h in findings.hosts %}
+    <tr>
+      <td>{{ h.cluster }}</td>
+      <td>{{ h.name }}</td>
+      <td><span class="badge badge-{{ h.status }}">{{ h.status }}</span></td>
+      <td>{{ h.version }}</td>
+      <td>{{ h.uptime_days if h.uptime_days is not none else '-' }}</td>
+      <td>{{ h.vm_on }}/{{ h.vm_off }}{% if h.vm_abnormal %}/<strong style="color:#dc2626">{{ h.vm_abnormal }}</strong>{% else %}/0{% endif %}</td>
+      <td>{{ h.cpu_avg_pct if h.cpu_avg_pct is not none else h.cpu_current_pct }}% / {{ h.cpu_max_pct if h.cpu_max_pct is not none else '-' }}%</td>
+      <td>{{ h.mem_avg_pct if h.mem_avg_pct is not none else h.mem_current_pct }}% / {{ h.mem_max_pct if h.mem_max_pct is not none else '-' }}%</td>
+      <td>{{ '正常' if h.ntp_running else '未运行' }}</td>
+      <td>{{ analysis.host_conclusions.get(h.name, h.notes|join('；')) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>四、数据存储与虚拟机治理</h2>
+<div class="summary-box">
+  <strong>存储评估：</strong>{{ analysis.storage_conclusion }}<br>
+  <strong>虚拟机治理：</strong>{{ analysis.vm_conclusion }}
+</div>
+<table>
+  <thead>
+    <tr><th>存储名称</th><th>类型</th><th>状态</th><th>总容量(GB)</th><th>已用(GB)</th><th>剩余(GB)</th><th>使用率</th><th>VM数</th></tr>
+  </thead>
+  <tbody>
+    {% for ds in findings.datastores %}
+    <tr>
+      <td>{{ ds.name }}</td>
+      <td>{{ ds.type }}</td>
+      <td><span class="badge badge-{{ ds.status }}">{{ ds.status }}</span></td>
+      <td>{{ ds.capacity_gb }}</td>
+      <td>{{ ds.used_gb }}</td>
+      <td>{{ ds.free_gb }}</td>
+      <td>
+        <span class="bar-wrap"><span class="bar-fill {% if ds.status=='FAIL' %}fail{% elif ds.status=='WARN' %}warn{% endif %}" style="width:{{ [ds.used_pct, 100]|min }}%"></span></span>
+        {{ ds.used_pct }}%
+      </td>
+      <td>{{ ds.vm_count }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if findings.vm_highlights.vm_alerts or findings.vm_highlights.old_snapshots %}
+<h3>4.1 异常/需关注虚拟机明细</h3>
+<table>
+  <thead>
+    <tr><th style="width:52px">级别</th><th>虚拟机名称</th><th>所属主机</th><th>问题类型 / 详情</th></tr>
+  </thead>
+  <tbody>
+    {% for va in findings.vm_highlights.vm_alerts %}
+    <tr>
+      <td><span class="badge badge-{{ va.severity }}">{{ va.severity }}</span></td>
+      <td>{{ va.vm }}</td>
+      <td>{{ va.host }}</td>
+      <td>{{ va.reason }}（电源：{{ va.power_state }}）</td>
+    </tr>
+    {% endfor %}
+    {% for sn in findings.vm_highlights.old_snapshots %}
+    <tr>
+      <td><span class="badge badge-{{ sn.severity }}">{{ sn.severity }}</span></td>
+      <td>{{ sn.vm }}</td>
+      <td>{{ sn.host or '-' }}</td>
+      <td>长期快照「{{ sn.snapshot }}」已保留 {{ sn.age_days }} 天</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if host_shots %}
+<h2 class="page-break">五、VMware 巡检证据截图留痕</h2>
+{% for h in findings.hosts %}
+  {% set shots = host_shots.get(h.name.lower(), []) %}
+  {% if shots %}
+  <div class="host-section">
+    <h3>主机：{{ h.name }}（{{ h.cluster }}） <span class="badge badge-{{ h.status }}">{{ h.status }}</span></h3>
+    <div style="margin-bottom:6px; color:#334155;">
+      <strong>巡检结论：</strong>{{ analysis.host_conclusions.get(h.name, h.notes|join('；')) }}
+    </div>
+    <div class="shot-grid">
+      {% for s in shots %}
+      <div class="shot-card">
+        <div class="shot-cap">{{ s.label }}</div>
+        <img src="{{ s.uri }}" alt="{{ s.label }}">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+{% endfor %}
+{% endif %}
+
+{% if switch_logs %}
+<h2 class="page-break">六、网络交换机 CLI 巡检留痕</h2>
+{% for sw in switch_logs %}
+<div class="terminal-box">
+  <div class="terminal-hdr">{{ sw.title }}</div>
+  <pre class="terminal-body">{{ sw.content }}</pre>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="footer-note">
+  报告生成时间：{{ generated_at }} &nbsp;|&nbsp; 分析引擎：{{ analysis.source }}
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "_说明": "VMware 巡检告警阈值配置（所有百分比均为 0~100）。规则引擎严格按此阈值判定 正常(PASS) / 关注(WARN) / 异常(FAIL)。",
+  "host": {
+    "cpu_avg_warn_pct": 70,
+    "cpu_avg_fail_pct": 85,
+    "cpu_max_warn_pct": 90,
+    "mem_avg_warn_pct": 75,
+    "mem_avg_fail_pct": 88,
+    "mem_max_warn_pct": 95,
+    "uptime_warn_days": 0,
+    "require_ntp_running": true,
+    "require_dual_uplink": false
+  },
+  "datastore": {
+    "used_warn_pct": 80,
+    "used_fail_pct": 90,
+    "free_warn_gb": 200,
+    "latency_warn_ms": 20,
+    "latency_fail_ms": 50
+  },
+  "vm": {
+    "snapshot_warn_days": 7,
+    "snapshot_fail_days": 30,
+    "snapshot_warn_gb": 50,
+    "check_vmtools": true,
+    "check_mounted_iso": true
+  },
+  "cluster": {
+    "warn_ha_disabled": true,
+    "warn_drs_disabled": false
+  }
+}
